@@ -47,7 +47,7 @@ Configure the application using the following environment variables:
 
 ### Prerequisites
 
-- Go 1.24 or later
+- Go 1.27 or later
 - Docker (for container builds)
 
 ### Building
