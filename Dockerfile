@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 RUN apk add --no-cache git ca-certificates
 
@@ -12,7 +12,7 @@ COPY . .
 
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /app/paperless-sftp-rest-adapter .
 
-FROM alpine:3.21
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates && \
     adduser -D -h /app nonroot
