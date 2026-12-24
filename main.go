@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"math"
 	"os"
+	"path/filepath"
 	"strconv"
 	"sync"
 	"time"
@@ -90,7 +91,7 @@ func main() {
 		slog.Warn("cleaning up orphaned files", "count", len(files), "watchdir", watchDir)
 
 		for _, file := range files {
-			if err := processFile(paperless, file.Name()); err != nil {
+			if err := processFile(paperless, filepath.Join(watchDir, file.Name())); err != nil {
 				slog.Error("failed while processing file", "err", err)
 			}
 		}
